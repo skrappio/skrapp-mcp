@@ -78,7 +78,7 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | Tool | Cost | Purpose |
 | --- | --- | --- |
 | `get_account` | Free | Plan, credit balance and cost summary. Call it first |
-| `get_company` | Free | Company snapshot by domain, name or id |
+| `get_company` | Free | Company snapshot by domain, name, LinkedIn URL or id |
 | `search_leads` | Free | Find people by title, company, location and more; each new filter set uses one daily search |
 | `search_companies` | Free | Company search with the Companies Search API filters |
 | `find_lists` | Free | Your lists, with id and size |

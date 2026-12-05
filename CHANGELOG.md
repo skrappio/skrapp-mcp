@@ -2,6 +2,49 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.8 - 2026-12-03
+
+### Changed
+
+- Internal: shared-package update. No change to MCP tool names, inputs or outputs.
+
+## 1.7.7 - 2026-12-02
+
+### Added
+
+- `get_list_leads` returns `phones` (mobile, direct and company numbers with their country codes) for leads that have phone data.
+
+## 1.7.6 - 2026-12-02
+
+### Fixed
+
+- `find_email_bulk` reports a lead the finder has no email for as `email: null`, not as an error.
+
+## 1.7.5 - 2026-12-01
+
+### Changed
+
+- Internal: shared-package update. No change to MCP tool names, inputs or outputs.
+
+## 1.7.4 - 2026-11-30
+
+### Changed
+
+- Internal: build dependency fix. No change to MCP tool names, inputs or outputs.
+
+## 1.7.3 - 2026-11-30
+
+### Changed
+
+- `search_companies` maps an industry or region it does not list to the closest accepted value and returns the mapping in `filterMatches`, instead of rejecting an unknown industry.
+- `skrapp://reference/search-filters` lists the live industries, specialities, technologies and regions from the Companies Search API.
+
+## 1.7.2 - 2026-11-26
+
+### Added
+
+- `get_company`, `enrich_company` and `enrich_companies` accept `linkedinUrl`, the company's LinkedIn page URL or its slug, as the identifier.
+
 ## 1.7.1 - 2026-11-24
 
 ### Changed
