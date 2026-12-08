@@ -2,6 +2,14 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.12 - 2026-12-08
+
+### Added
+
+- `find_email` accepts `fullName` when the first and last names are not split; `firstName` and `lastName` remain preferred.
+- `lookup_phone` and `lookup_phones` accept `id` (the person id from people search, enough on its own) and `companyId` (the company id from people search).
+- `create_list` and `add_leads_to_list` accept phone fields on each lead: `mobilePhone`, `mobileCountryIso`, `directPhone`, `directCountryIso`, `companyPhone` and `companyCountryIso` (E.164 numbers, ISO 3166-1 alpha-2 countries).
+
 ## 1.7.11 - 2026-12-08
 
 ### Changed
