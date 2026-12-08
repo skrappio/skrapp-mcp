@@ -1,0 +1,87 @@
+name: Publish to MCP Registry
+
+# Publishes server.json to the MCP Registry under io.github.skrappio/* with
+# GitHub OIDC. The registry grants an organization namespace to Actions runs
+# of the organization's repositories; the interactive `mcp-publisher login
+# github` flow cannot read organization roles and only ever publishes to the
+# personal namespace.
+#
+# Runs when a release is published, or by hand for a tag that already has one.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to publish, e.g. v1.7.11
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    env:
+      MCP_PUBLISHER_VERSION: v1.8.23
+    steps:
+      - name: Check out the release
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag || github.event.release.tag_name }}
+
+      - name: server.json version matches the tag
+        run: |
+          set -euo pipefail
+          tag="${{ inputs.tag || github.event.release.tag_name }}"
+          ours=$(jq -r .version server.json)
+          if [ "v$ours" != "$tag" ]; then
+            echo "server.json says $ours but the tag is $tag" >&2
+            exit 1
+          fi
+
+      - name: Install cosign
+        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+
+      - name: Download and verify mcp-publisher
+        run: |
+          set -euo pipefail
+          os="$(uname -s | tr '[:upper:]' '[:lower:]')"
+          arch="$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/')"
+          archive="mcp-publisher_${os}_${arch}.tar.gz"
+          base_url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}"
+          curl --fail --location --silent --show-error --output "$archive" "$base_url/$archive"
+          curl --fail --location --silent --show-error --output "$archive.sigstore.json" "$base_url/$archive.sigstore.json"
+          cosign verify-blob \
+            --bundle "$archive.sigstore.json" \
+            --certificate-identity "https://github.com/modelcontextprotocol/registry/.github/workflows/release.yml@refs/tags/${MCP_PUBLISHER_VERSION}" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" \
+            "$archive"
+          tar xzf "$archive" mcp-publisher
+          rm -f "$archive" "$archive.sigstore.json"
+
+      - name: Validate server.json
+        run: ./mcp-publisher validate
+
+      - name: Authenticate to the MCP Registry
+        run: ./mcp-publisher login github-oidc
+
+      - name: Publish
+        run: ./mcp-publisher publish
+
+      - name: Confirm the registry serves this version as latest
+        run: |
+          set -euo pipefail
+          tag="${{ inputs.tag || github.event.release.tag_name }}"
+          want="${tag#v}"
+          for i in $(seq 1 12); do
+            got=$(curl -sS --max-time 20 'https://registry.modelcontextprotocol.io/v0/servers?search=io.github.skrappio/skrapp-mcp&version=latest' \
+              | jq -r '.servers[0].server.version // empty')
+            [ "$got" = "$want" ] && { echo "registry latest: $got"; exit 0; }
+            sleep 5
+          done
+          echo "registry latest is '$got', expected $want" >&2
+          exit 1
