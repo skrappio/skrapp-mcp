@@ -12,7 +12,7 @@ This repository is the public home of the service: documentation, registry manif
 | Transport | Streamable HTTP, `POST` to the root |
 | Sessions | Stateless, JSON responses |
 | Authentication | OAuth 2.1 (default) or Skrapp API key |
-| Tools | 25, plus 3 prompts and 4 resources |
+| Tools | 26, plus 3 prompts and 4 resources |
 | Cost | Same Skrapp credits and prices as the app, no extra fee |
 
 Full guide: <https://skrapp.io/mcp>. Tool reference: <https://skrapp.io/api#mcp>. The same content as Markdown: <https://skrapp.io/mcp.md>.
@@ -95,9 +95,10 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | `email_verifier_verify` | 1 per email | Valid, invalid, catch-all or unknown |
 | `email_verifier_verify_bulk` | 1 per email | Same, up to 250 emails per call; `background: true`, or more than 250 (up to 1,000), starts a background task |
 | `lookup_phone` | 5 per person phone found | Mobile, direct and company numbers; 1 when only company numbers, 0 when none |
-| `lookup_phones` | 5 per person phone found | Same, up to 50 people per call |
-| `enrich_company` | 1 to 5 per category | Deep company data in 12 categories, charged once per company and category |
+| `lookup_phones` | 5 per person phone found | Same, up to 50 people per call; `background: true`, or more than 50 (up to 1,000), starts a background task (people email and phone, phones only) |
+| `enrich_company` | 1 to 5 per category | Deep company data in 12 categories, charged once per company and category; without categories, firmographics only (1 credit) |
 | `enrich_companies` | 1 to 5 per category | Same, up to 20 companies, all or nothing; without categories, firmographics only (1 per company); `background: true`, or more than 20 (up to 1,000), starts a background task, with an optional `listId` to write the results to a companies list |
+| `start_task_run` | Per task: the quote shown before launch | Background task from an uploaded file (`fileKey`), pasted rows or a list: email verification, email search, people at companies, company enrichment, people email and phone; suggests the column mapping, quotes the cost and launches after confirmation; optional company step and list or file output |
 | `create_list` | Free | Create an empty list, or one with leads |
 | `add_leads_to_list` | Credits only for leads saved without an email | Save people to a list |
 | `delete_list` | Free | Delete a list and its leads; irreversible, always asks for confirmation |
