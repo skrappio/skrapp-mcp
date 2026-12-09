@@ -2,6 +2,17 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.14 - 2026-12-09
+
+### Added
+
+- `get_task_run`, `list_task_runs`, `cancel_task_run` (asks for confirmation) and `download_task_run`: follow, list, cancel and download the account's background tasks (task runs).
+- `background` on `email_verifier_verify_bulk`, `find_email_bulk` and `enrich_companies`, and `listId` on the last two. With `background: true`, or above the synchronous caps (250, 250 and 20 items) up to 1,000 items, the tool starts a background task and answers `{ status: "started", taskRunId, kind, rows, name, listId? }` instead of results; the results are then read with `get_task_run` and `download_task_run` (or `get_list_leads` when a `listId` was given).
+
+### Changed
+
+- `enrich_companies` with no categories enriches firmographics only (1 credit per company) instead of all twelve.
+
 ## 1.7.12 - 2026-12-08
 
 ### Added
