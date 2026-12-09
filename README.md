@@ -12,7 +12,7 @@ This repository is the public home of the service: documentation, registry manif
 | Transport | Streamable HTTP, `POST` to the root |
 | Sessions | Stateless, JSON responses |
 | Authentication | OAuth 2.1 (default) or Skrapp API key |
-| Tools | 26, plus 3 prompts and 4 resources |
+| Tools | 28, plus 3 prompts and 4 resources |
 | Cost | Same Skrapp credits and prices as the app, no extra fee |
 
 Full guide: <https://skrapp.io/mcp>. Tool reference: <https://skrapp.io/api#mcp>. The same content as Markdown: <https://skrapp.io/mcp.md>.
@@ -84,6 +84,7 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | `find_lists` | Free | Your lists, with id and size |
 | `get_list` | Free | One list by id |
 | `get_list_leads` | Free | Leads saved in a list, paged |
+| `get_list_companies` | Free | Companies saved in a companies list, paged, with the categories already bought and the free snapshot |
 | `rename_list` | Free | Rename a list |
 | `get_task_run` | Free | State, progress, credits and output of one background task; poll it while the task runs |
 | `list_task_runs` | Free | Your background tasks, newest first; filter by source, state and kind; kept 30 days |
@@ -99,8 +100,9 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | `enrich_company` | 1 to 5 per category | Deep company data in 12 categories, charged once per company and category; without categories, firmographics only (1 credit) |
 | `enrich_companies` | 1 to 5 per category | Same, up to 20 companies, all or nothing; without categories, firmographics only (1 per company); `background: true`, or more than 20 (up to 1,000), starts a background task, with an optional `listId` to write the results to a companies list |
 | `start_task_run` | Per task: the quote shown before launch | Background task from an uploaded file (`fileKey`), pasted rows or a list: email verification, email search, people at companies, company enrichment, people email and phone; suggests the column mapping, quotes the cost and launches after confirmation; optional company step and list or file output |
-| `create_list` | Free | Create an empty list, or one with leads |
+| `create_list` | Free | Create an empty list, or one with leads; `type: "companies"` creates an empty companies list (default `leads`) |
 | `add_leads_to_list` | Credits only for leads saved without an email | Save people to a list |
+| `add_companies_to_list` | Free | Save up to 100 companies into a companies list by domain, name, LinkedIn URL or id, creating the list when `listName` is given; free snapshot only, enrich with `enrich_companies` |
 | `delete_list` | Free | Delete a list and its leads; irreversible, always asks for confirmation |
 | `delete_leads` | Free | Remove leads from a list; irreversible, always asks for confirmation |
 

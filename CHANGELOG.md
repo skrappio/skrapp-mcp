@@ -2,6 +2,26 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.17 - 2026-12-09
+
+### Added
+
+- `get_list_companies`: reads a companies list's rows, paged, each with the enrichment categories already bought and the free company snapshot. Free.
+- `add_companies_to_list`: saves companies into a companies list by domain, name, LinkedIn URL or id, creating the list when `listName` is given. Free; stores the snapshot only (enrich with `enrich_companies`).
+- `create_list` accepts `type: 'leads' | 'companies'` (default `leads`); a companies list is created empty.
+- `find_lists` and `get_list` report each list's `type`.
+- `start_task_run` can run people at companies from a companies list (`listId`).
+
+### Changed
+
+- `get_list_leads` and `add_leads_to_list` refuse a companies list id with `list_type_mismatch`. They used to return an empty page or write leads into it.
+
+## 1.7.16 - 2026-12-09
+
+### Fixed
+
+- The `enrich_company` quote counts only the requested categories the account does not already own. It used to sum every category the gateway prices.
+
 ## 1.7.15 - 2026-12-09
 
 ### Added
