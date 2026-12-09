@@ -12,7 +12,7 @@ This repository is the public home of the service: documentation, registry manif
 | Transport | Streamable HTTP, `POST` to the root |
 | Sessions | Stateless, JSON responses |
 | Authentication | OAuth 2.1 (default) or Skrapp API key |
-| Tools | 21, plus 3 prompts and 4 resources |
+| Tools | 25, plus 3 prompts and 4 resources |
 | Cost | Same Skrapp credits and prices as the app, no extra fee |
 
 Full guide: <https://skrapp.io/mcp>. Tool reference: <https://skrapp.io/api#mcp>. The same content as Markdown: <https://skrapp.io/mcp.md>.
@@ -85,15 +85,19 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | `get_list` | Free | One list by id |
 | `get_list_leads` | Free | Leads saved in a list, paged |
 | `rename_list` | Free | Rename a list |
+| `get_task_run` | Free | State, progress, credits and output of one background task; poll it while the task runs |
+| `list_task_runs` | Free | Your background tasks, newest first; filter by source, state and kind; kept 30 days |
+| `cancel_task_run` | Free | Stop a queued or active background task; rows already processed stay charged; always asks for confirmation |
+| `download_task_run` | Free | Signed URL, valid ten minutes, to the file a finished background task produced |
 | `ping` | Free | Connectivity check |
 | `find_email` | 1 per email found | Verified work email for a name and company |
-| `find_email_bulk` | 1 per email found | Same, up to 250 people per call |
+| `find_email_bulk` | 1 per email found | Same, up to 250 people per call; `background: true`, or more than 250 (up to 1,000), starts a background task, with an optional `listId` to save the found leads to a list |
 | `email_verifier_verify` | 1 per email | Valid, invalid, catch-all or unknown |
-| `email_verifier_verify_bulk` | 1 per email | Same, up to 250 emails per call |
+| `email_verifier_verify_bulk` | 1 per email | Same, up to 250 emails per call; `background: true`, or more than 250 (up to 1,000), starts a background task |
 | `lookup_phone` | 5 per person phone found | Mobile, direct and company numbers; 1 when only company numbers, 0 when none |
 | `lookup_phones` | 5 per person phone found | Same, up to 50 people per call |
 | `enrich_company` | 1 to 5 per category | Deep company data in 12 categories, charged once per company and category |
-| `enrich_companies` | 1 to 5 per category | Same, up to 20 companies, all or nothing |
+| `enrich_companies` | 1 to 5 per category | Same, up to 20 companies, all or nothing; without categories, firmographics only (1 per company); `background: true`, or more than 20 (up to 1,000), starts a background task, with an optional `listId` to write the results to a companies list |
 | `create_list` | Free | Create an empty list, or one with leads |
 | `add_leads_to_list` | Credits only for leads saved without an email | Save people to a list |
 | `delete_list` | Free | Delete a list and its leads; irreversible, always asks for confirmation |
