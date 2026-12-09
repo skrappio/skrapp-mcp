@@ -2,6 +2,17 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.15 - 2026-12-09
+
+### Added
+
+- `start_task_run`: starts a background task from an uploaded file (`fileKey`), pasted rows or a list. It suggests the column mapping, quotes the cost and launches after confirmation. Kinds: email verification, email search, people at companies, company enrichment, and people email and phone; optional company step and list or file output. Follow and download it with the existing task-run tools (`get_task_run`, `list_task_runs`, `cancel_task_run`, `download_task_run`).
+- `background` on `lookup_phones`. With `background: true`, or above its synchronous cap (50 people) up to 1,000 people, it starts a people email-and-phone task with phones only and answers `{ status: "started", taskRunId }` instead of results.
+
+### Changed
+
+- `enrich_company` with no categories enriches firmographics only (1 credit) instead of all twelve.
+
 ## 1.7.14 - 2026-12-09
 
 ### Added
