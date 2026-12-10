@@ -2,6 +2,20 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.23 - 2026-12-10
+
+### Changed
+
+- Shorter tool definitions. The `search` input of `start_task_run` now refers to the `search_companies` filters instead of repeating them; the server still checks every filter and names any wrong field in `invalid_input`. Other long descriptions are trimmed. No tool is renamed, no accepted input or output changes, and no cost changes.
+- Company enrichment runs over a company search no longer write the two LinkedIn employee columns (count and range), which were always empty for search results. Runs over a file, pasted rows or a list keep them.
+- The run report mentions the 1,000-row cap only when a run was actually capped.
+
+## 1.7.22 - 2026-12-10
+
+### Changed
+
+- (internal) The in-app assistant uses Claude Sonnet 5.5 for paid accounts, with optional adaptive thinking; free accounts keep Claude Haiku 4.5. No change to MCP tools.
+
 ## 1.7.21 - 2026-12-10
 
 ### Added
