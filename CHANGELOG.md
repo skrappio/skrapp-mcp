@@ -2,6 +2,30 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.7.21 - 2026-12-10
+
+### Added
+
+- `start_task_run` accepts a company search as the input of a company enrichment: `search` takes the `search_companies` filters (same names and rules; resolve company names with `search_companies` first and pass its `companyIds`), and `limit` sets how many of its companies to read, in its order. Paid plans with at least one paid category reach up to 10,000 companies; free plans and snapshot-only runs keep the interactive reach. A quote comes first. The output is a CSV file by default, XLSX with `format: 'xlsx'`, or a companies list. Runs over a search are currently capped at 1,000 rows, and the run report says so.
+
+## 1.7.20 - 2026-12-10
+
+### Changed
+
+- (internal) The in-app assistant keeps full search records only for the five latest searches of a chat. No change to MCP tools.
+
+## 1.7.19 - 2026-12-10
+
+### Changed
+
+- (internal) The in-app assistant stores full search records for its results preview. No change to MCP tools.
+
+## 1.7.18 - 2026-12-09
+
+### Changed
+
+- (internal) The in-app assistant uses the MCP tools as they are; chats are kept per plan (10 on free plans, 50 on paid plans). No change to MCP tools.
+
 ## 1.7.17 - 2026-12-09
 
 ### Added
