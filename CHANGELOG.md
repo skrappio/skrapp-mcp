@@ -2,6 +2,22 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.8.0 - 2026-12-12
+
+### Added
+
+- Company News (1 credit): recent press articles about the company's key-employee moves (headline, date, source), returned as `key_employee_change_events`. Ask for it with the `news` category in `enrich_company`, `enrich_companies` and company enrichment runs started with `start_task_run`. A full enrichment now covers 13 categories and costs 26 credits.
+
+### Changed
+
+- `headcount` no longer includes these press articles; it keeps the key executives and their arrivals and departures. Its cost does not change.
+
+## 1.7.24 - 2026-12-11
+
+### Changed
+
+- (internal) Lead fields in lists can be edited in the web app. No change to MCP tools.
+
 ## 1.7.23 - 2026-12-10
 
 ### Changed

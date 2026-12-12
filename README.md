@@ -97,7 +97,7 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | `email_verifier_verify_bulk` | 1 per email | Same, up to 250 emails per call; `background: true`, or more than 250 (up to 1,000), starts a background task |
 | `lookup_phone` | 5 per person phone found | Mobile, direct and company numbers; 1 when only company numbers, 0 when none |
 | `lookup_phones` | 5 per person phone found | Same, up to 50 people per call; `background: true`, or more than 50 (up to 1,000), starts a background task (people email and phone, phones only) |
-| `enrich_company` | 1 to 5 per category | Deep company data in 12 categories, charged once per company and category; without categories, firmographics only (1 credit) |
+| `enrich_company` | 1 to 5 per category | Deep company data in 13 categories, charged once per company and category; without categories, firmographics only (1 credit) |
 | `enrich_companies` | 1 to 5 per category | Same, up to 20 companies, all or nothing; without categories, firmographics only (1 per company); `background: true`, or more than 20 (up to 1,000), starts a background task, with an optional `listId` to write the results to a companies list |
 | `start_task_run` | Per task: the quote shown before launch | Background task from an uploaded file (`fileKey`), pasted rows, a list, or (company enrichment) a company search (`search`, with the `search_companies` filters and a `limit`): email verification, email search, people at companies, company enrichment, people email and phone; suggests the column mapping, quotes the cost and launches after confirmation; optional company step and list or file output |
 | `create_list` | Free | Create an empty list, or one with leads; `type: "companies"` creates an empty companies list (default `leads`) |
@@ -106,7 +106,7 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | `delete_list` | Free | Delete a list and its leads; irreversible, always asks for confirmation |
 | `delete_leads` | Free | Remove leads from a list; irreversible, always asks for confirmation |
 
-Enrichment categories and cost: firmographics 1, headcount 3, financials 3, hiring 3, funding 2, technographics 2, acquisitions 2, competitors 1, social 1, traffic 1, contacts 1, signals 5.
+Enrichment categories and cost (13 categories): firmographics 1, headcount 3, financials 3, hiring 3, funding 2, technographics 2, acquisitions 2, competitors 1, social 1, traffic 1, contacts 1, news 1, signals 5. All 13 categories together cost 26 credits. news (1 credit): recent press articles about the company's key-employee moves (headline, date, source); headcount keeps the key executive arrivals and departures themselves.
 
 ### Prompts and resources
 
