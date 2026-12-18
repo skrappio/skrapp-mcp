@@ -2,6 +2,48 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.10.0 - 2026-12-18
+
+### Added
+
+- Enrich a leads list in place: `start_task_run` with kind `lead_enrichment` finds emails, verifies emails, finds phone numbers and adds company data for the leads already in a leads list. Pick the leads with `input.rowIds` (the `rowId` that `get_list_leads` now returns), the whole list with `input.all: true`, or the leads an earlier lead enrichment of the list did not complete with `input.notInTaskRun`. Choose the steps with `paths` (`find_email`, `verify_email`, `lookup_phone`) and company data with `company.categories`. A quote comes first: per step, the leads to process, the ones skipped for free and the most it can cost.
+- Work already done is skipped for free: leads that already have an email, emails verified and phones looked up within the last 30 days, and emails still being verified. An email status older than 30 days is verified again and charged (1 credit at most). A phone lookup costs 5 credits per person number, 1 when only company numbers are found and nothing when nothing is found. Company categories are charged once per company.
+- One task covers up to 50,000 leads (1,000 on the free plan). For a larger list, the next task picks up the leads the previous one left (`notInTaskRun`). One enrichment task runs on a list at a time.
+- `get_task_run` and `list_task_runs` show where a leads list enrichment is (`currentPath`, `currentBatch`), the leads the plan cap left out (`capped`, `remainingRows`), the emails still being verified (`pending`), and the step a task stopped at when credits ran out.
+- `get_list_leads` returns each lead's `rowId`.
+
+### Changed
+
+- `find_email_bulk`, `email_verifier_verify_bulk` and `lookup_phones` work as before; their descriptions now point to `lead_enrichment` for leads already in a list.
+- The company step of `lead_enrichment` takes the six company categories of tasks on people (see 1.9.0). Past the free plan's 14-day trial, its company categories are skipped and the quote says so; the contact steps still run.
+
+## 1.9.1 - 2026-12-18
+
+### Changed
+
+- Internal: rebuilt for a backend change (the leads list enrichment engine, used from 1.10.0). No change to MCP tools.
+
+## 1.9.0 - 2026-12-18
+
+### Added
+
+- Enrich a companies list in place: `start_task_run` kind `company_enrichment` takes `input: { listId, rowIds | all }`, and `enrich_companies` takes `listId` with `rowIds` or `all: true` and no companies. The chosen rows (the `rowId` that `get_list_companies` returns) or the whole list are enriched in place as one background task, up to 10,000 rows (1,000 on the free plan). A quote comes first, then the task launches after confirmation.
+- Free trial lock: once the free plan's 14-day trial has ended, company enrichment (`enrich_company`, `enrich_companies`, `start_task_run` kind `company_enrichment`) is refused with `trial_expired` and an `upgrade_url`; nothing is charged. Other task runs still start: their company categories are skipped, and the quote carries the note "company categories skipped: trial ended". `get_account` reports `enrichmentLocked`.
+
+### Migration
+
+- Tasks on people accept only six company categories: `signals`, `firmographics`, `funding`, `hiring`, `headcount` and `financials`. This covers the company step of `start_task_run` kinds `email_verification`, `email_finding`, `people_enrichment` (and `lead_enrichment` from 1.10.0). A request on people that names `technographics`, `traffic`, `competitors`, `acquisitions`, `news`, `contacts` or `social` is refused with `category_not_allowed_for_leads`; nothing is charged, and the error lists `notAllowed` and `allowed`. To get those categories, save the companies to a companies list (`add_companies_to_list`) and enrich it there (`enrich_companies`, or `start_task_run` kind `company_enrichment`), which keeps all 13.
+
+### Changed
+
+- Internal: the in-app assistant forwards its chat id to the backend. The chat id is internal and not part of the MCP interface. No change to MCP tool names, inputs or outputs from it.
+
+## 1.8.1 - 2026-12-16
+
+### Changed
+
+- Internal: rebuilt for a backend change (companies list enrichment tasks). No change to MCP tool names, inputs or outputs.
+
 ## 1.8.0 - 2026-12-12
 
 ### Added

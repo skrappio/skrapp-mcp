@@ -83,23 +83,23 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | `search_companies` | Free | Company search with the Companies Search API filters |
 | `find_lists` | Free | Your lists, with id and size |
 | `get_list` | Free | One list by id |
-| `get_list_leads` | Free | Leads saved in a list, paged |
+| `get_list_leads` | Free | Leads saved in a list, paged, each with its `rowId` (to enrich chosen leads with `start_task_run` `lead_enrichment`) |
 | `get_list_companies` | Free | Companies saved in a companies list, paged, with the categories already bought and the free snapshot |
 | `rename_list` | Free | Rename a list |
-| `get_task_run` | Free | State, progress, credits and output of one background task; poll it while the task runs |
+| `get_task_run` | Free | State, progress, credits and output of one background task; poll it while the task runs. A leads list enrichment also shows its current step and batch, the leads left out by the plan cap, the emails still being verified, and the step it stopped at when credits ran out |
 | `list_task_runs` | Free | Your background tasks, newest first; filter by source, state and kind; kept 30 days |
 | `cancel_task_run` | Free | Stop a queued or active background task; rows already processed stay charged; always asks for confirmation |
 | `download_task_run` | Free | Signed URL, valid ten minutes, to the file a finished background task produced |
 | `ping` | Free | Connectivity check |
 | `find_email` | 1 per email found | Verified work email for a name and company |
-| `find_email_bulk` | 1 per email found | Same, up to 250 people per call; `background: true`, or more than 250 (up to 1,000), starts a background task, with an optional `listId` to save the found leads to a list |
+| `find_email_bulk` | 1 per email found | Same, up to 250 people per call; `background: true`, or more than 250 (up to 1,000), starts a background task, with an optional `listId` to save the found leads to a list. For leads already in a list, use `start_task_run` `lead_enrichment` |
 | `email_verifier_verify` | 1 per email | Valid, invalid, catch-all or unknown |
-| `email_verifier_verify_bulk` | 1 per email | Same, up to 250 emails per call; `background: true`, or more than 250 (up to 1,000), starts a background task |
+| `email_verifier_verify_bulk` | 1 per email | Same, up to 250 emails per call; `background: true`, or more than 250 (up to 1,000), starts a background task. For leads already in a list, use `start_task_run` `lead_enrichment` |
 | `lookup_phone` | 5 per person phone found | Mobile, direct and company numbers; 1 when only company numbers, 0 when none |
-| `lookup_phones` | 5 per person phone found | Same, up to 50 people per call; `background: true`, or more than 50 (up to 1,000), starts a background task (people email and phone, phones only) |
+| `lookup_phones` | 5 per person phone found | Same, up to 50 people per call; `background: true`, or more than 50 (up to 1,000), starts a background task (people email and phone, phones only). For leads already in a list, use `start_task_run` `lead_enrichment` |
 | `enrich_company` | 1 to 5 per category | Deep company data in 13 categories, charged once per company and category; without categories, firmographics only (1 credit) |
-| `enrich_companies` | 1 to 5 per category | Same, up to 20 companies, all or nothing; without categories, firmographics only (1 per company); `background: true`, or more than 20 (up to 1,000), starts a background task, with an optional `listId` to write the results to a companies list |
-| `start_task_run` | Per task: the quote shown before launch | Background task from an uploaded file (`fileKey`), pasted rows, a list, or (company enrichment) a company search (`search`, with the `search_companies` filters and a `limit`): email verification, email search, people at companies, company enrichment, people email and phone; suggests the column mapping, quotes the cost and launches after confirmation; optional company step and list or file output |
+| `enrich_companies` | 1 to 5 per category | Same, up to 20 companies, all or nothing; without categories, firmographics only (1 per company); `background: true`, or more than 20 (up to 1,000), starts a background task, with an optional `listId` to write the results to a companies list; `listId` with `rowIds` (from `get_list_companies`) or `all: true` and no companies enriches that list's rows in place as one background task (up to 10,000 rows, 1,000 on the free plan) |
+| `start_task_run` | Per task: the quote shown before launch | Background task from an uploaded file (`fileKey`), pasted rows, a list, or (company enrichment) a company search (`search`, with the `search_companies` filters and a `limit`): email verification, email search, people at companies, company enrichment, people email and phone; suggests the column mapping, quotes the cost and launches after confirmation; optional company step and list or file output. `company_enrichment` with `input: { listId, rowIds \| all }` enriches a companies list's rows in place (up to 10,000 rows, 1,000 on the free plan). `lead_enrichment` enriches the leads of a leads list in place (chosen leads, the whole list, or the leads an earlier task did not complete): find emails, verify emails, find phones and the six lead company categories, up to 50,000 leads per task (1,000 on the free plan) |
 | `create_list` | Free | Create an empty list, or one with leads; `type: "companies"` creates an empty companies list (default `leads`) |
 | `add_leads_to_list` | Credits only for leads saved without an email | Save people to a list |
 | `add_companies_to_list` | Free | Save up to 100 companies into a companies list by domain, name, LinkedIn URL or id, creating the list when `listName` is given; free snapshot only, enrich with `enrich_companies` |
@@ -107,6 +107,12 @@ Costs are Skrapp credits and match the REST API. They can change: call `get_acco
 | `delete_leads` | Free | Remove leads from a list; irreversible, always asks for confirmation |
 
 Enrichment categories and cost (13 categories): firmographics 1, headcount 3, financials 3, hiring 3, funding 2, technographics 2, acquisitions 2, competitors 1, social 1, traffic 1, contacts 1, news 1, signals 5. All 13 categories together cost 26 credits. news (1 credit): recent press articles about the company's key-employee moves (headline, date, source); headcount keeps the key executive arrivals and departures themselves.
+
+Past the free plan's 14-day trial, company enrichment (`enrich_company`, `enrich_companies`, `start_task_run` `company_enrichment`) is refused with `trial_expired` and an `upgrade_url`, nothing charged; other task runs still start with their company categories skipped (the quote says so), and `get_account` reports `enrichmentLocked`.
+
+Tasks on people take six company categories only: signals 5, firmographics 1, funding 2, hiring 3, headcount 3, financials 3 (at most 17 credits per lead, each company charged once). This covers the company step of `start_task_run` kinds `email_verification`, `email_finding`, `people_enrichment` and `lead_enrichment`. Any other category is refused with `category_not_allowed_for_leads`, nothing charged; all 13 categories enrich a companies list (`enrich_companies`, or `start_task_run` `company_enrichment`).
+
+Leads list enrichment (`start_task_run` `lead_enrichment`) costs, per step: find email 1 per email found (leads that already have one are skipped); verify email 1 per email, an email status older than 30 days verified again and charged (statuses within 30 days and emails still being verified are skipped free, and an email the task found is verified at no extra cost); find phone 5 per person number, 1 when only company numbers, 0 when nothing (lookups within 30 days are skipped); company categories at their cost once per company, free when already on the list within 30 days or owned. The quote shows each step's maximum before anything runs.
 
 ### Prompts and resources
 
