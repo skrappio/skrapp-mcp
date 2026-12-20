@@ -2,6 +2,14 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.11.1 - 2026-12-20
+
+### Changed
+
+- `get_list` on a companies list returns `listId`, `name`, `type` (`companies`), `createdAt`, `totalCompanies` and `frozen`. A companies list holds no emails or phones, so `totalLeads`, `leadsWithEmail`, `emailStatus` and `phones` are left out (not `null`). Its text reads "N companies". Leads lists are unchanged.
+- `find_lists`: a companies list entry carries `totalCompanies` only, without `totalLeads` or `leadsWithEmail`.
+- `delete_list` on a companies list asks to delete "its N companies".
+
 ## 1.11.0 - 2026-12-20
 
 ### Added
