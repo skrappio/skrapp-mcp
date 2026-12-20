@@ -2,6 +2,24 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.11.0 - 2026-12-20
+
+### Added
+
+- `get_list` returns `emailStatus.verifying` (leads with an email and no final status yet) and `emailStatus.noEmail` (leads without an email), next to the other email statuses. `emailStatus.pending` stays, as `verifying` + `noEmail`.
+- `get_list` returns `phones: { numbers, personal, company }`, counts of phone numbers (not leads): `numbers` = `personal` (direct and mobile) + `company`. `phones` is `null` until the list's phone counts are ready.
+
+### Changed
+
+- `get_list`: a count the list cannot report (an older list without a stats summary, or a negative value) is now `null` instead of `0` or a negative number. This also applies to the existing counts `totalLeads`, `leadsWithEmail` and `emailStatus.valid`, `invalid`, `catchAll`, `unknown` and `pending`: read every count as a number or `null`.
+- `delete_list` asks to delete "all its leads" when the list's lead count is unknown.
+
+## 1.10.1 - 2026-12-19
+
+### Changed
+
+- Internal: shared package update. No change to MCP tools.
+
 ## 1.10.0 - 2026-12-18
 
 ### Added
