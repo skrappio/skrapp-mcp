@@ -2,6 +2,18 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.11.2 - 2026-12-20
+
+### Added
+
+- Daily task limits per plan, shared by the team over the UTC day: the free plan starts 5 tasks and 2,000 rows a day, paid plans 100 tasks and 500,000 rows a day. They reset at 00:00 UTC.
+- `get_account` returns `dailyTaskQuota`: the plan, `launches` and `rows` (each with `limit`, `used` and `remaining`) and `resetAt`. Its text says what is left today.
+- `start_task_run` quotes show what is left today and what the task uses (`dailyQuota`). A task with more rows than are left today is refused, not trimmed, and the quote offers to run the first rows that fit instead.
+
+### Changed
+
+- A task launch past a daily limit is refused with `rate_limited` and `reset_at`, the time the limit resets. Nothing is charged.
+
 ## 1.11.1 - 2026-12-20
 
 ### Changed
