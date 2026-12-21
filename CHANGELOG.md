@@ -2,6 +2,12 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.11.4 - 2026-12-21
+
+### Changed
+
+- (internal) assistant save behaviour. No change to MCP tools.
+
 ## 1.11.3 - 2026-12-21
 
 ### Changed
