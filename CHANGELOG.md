@@ -2,6 +2,18 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.11.6 - 2026-12-21
+
+### Changed
+
+- (internal) assistant keeps company ids. No change to MCP tools.
+
+## 1.11.5 - 2026-12-21
+
+### Changed
+
+- Competitors is allowed on leads lists and tasks on people: their company step now takes seven categories, `signals`, `firmographics`, `funding`, `hiring`, `headcount`, `financials` and `competitors` (1 credit), at most 18 credits per lead, each company charged once. This covers the company step of `find_email_bulk`, `email_verifier_verify_bulk` and the `start_task_run` kinds on people (`email_verification`, `email_finding`, `people_enrichment`, `lead_enrichment`). The other six categories are still refused with `category_not_allowed_for_leads`, nothing charged.
+
 ## 1.11.4 - 2026-12-21
 
 ### Changed
