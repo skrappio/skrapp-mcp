@@ -2,6 +2,18 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.12.2 - 2026-12-26
+
+### Changed
+
+- The revenue bands `search_companies` results carry in `revenue_range` are now listed in full in the `skrapp://reference/search-filters` resource (`resultRevenueRanges`): the finer `1m_5m`, `5m_10m`, `10m_25m` and `25m_50m`, plus `1m_10m` and `10m_50m`, which still appear on companies known only from a wider range. `revenueMin` / `revenueMax` match both kinds.
+- When a search uses `revenueCurrency` or `fundingCurrency`, the `search_companies` text starts with one line such as "Revenue filtered in EUR, converted at rates from 2026-03-25." and `structuredContent` carries `revenueCurrency`, `fundingCurrency` and `ratesDate`.
+- When the company search refuses a currency, the error reads "Currency XYZ isn't supported. Supported: USD, EUR, …" and `structuredContent` names the `field`, the `invalid` codes and the `supported` ones. Nothing is charged.
+
+### Fixed
+
+- `get_account` on the free plan: one period after the trial message (it showed "to continue..").
+
 ## 1.12.1 - 2026-12-26
 
 ### Changed
