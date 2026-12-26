@@ -2,6 +2,16 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.13.1 - 2026-12-26
+
+### Changed
+
+- `start_task_run` `lead_enrichment` from a file with `output: "file"` and no `outputListId` now returns the Excel workbook only. No list is created: the rows go through a hidden working list, which is deleted once the file is written (or when the task fails or is cancelled). The quote and the started result say so, and the started result has no `listId`. To also keep the leads in a list, pass that list as `outputListId`. With `output: "list"` (the default), the rows still load into a new list named `name`, or after the file.
+
+### Fixed
+
+- `lead_enrichment` with `output: "file"` accepts `format: "xlsx"`, so a confirmed call that sends it launches. Before, it was refused as invalid input.
+
 ## 1.13.0 - 2026-12-26
 
 ### Added
