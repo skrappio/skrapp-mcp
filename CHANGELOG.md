@@ -2,6 +2,18 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.12.0 - 2026-12-26
+
+### Changed
+
+- Company enrichment files are Excel workbooks: a Companies sheet plus one sheet per category. `start_task_run` `company_enrichment` with a file output needs at least one category; without one it is refused with `file_requires_category` (nothing charged), so save the companies to a list instead. CSV is no longer accepted for company files: `format` takes only `xlsx`, which is the default. A list output without a category is still allowed.
+
+## 1.11.7 - 2026-12-24
+
+### Changed
+
+- (internal) shared package update. No change to MCP tools.
+
 ## 1.11.6 - 2026-12-21
 
 ### Changed
