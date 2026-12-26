@@ -2,6 +2,18 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.13.0 - 2026-12-26
+
+### Added
+
+- `start_task_run` `lead_enrichment` can start from a file: an uploaded CSV or XLSX (`fileKey`) or pasted `rows`. The detected columns come back first for the `mapping`, then the quote. The rows are loaded into an existing leads list (`outputListId`) or a new one named `name` (else after the file), then enriched there. A row that matches a lead already in that list replaces it, as a list import does. Phone columns in the file aren't loaded.
+- `lead_enrichment` takes `output: "file"` for a leads Excel workbook besides the list, from a file or a leads list. It needs an email or phone step (`find_email`, `verify_email` or `lookup_phone`); without one the call is refused with `file_requires_contact_path` and nothing is charged. A list output needs no such step.
+- `company_enrichment` over a companies list takes `output: "file"`: an Excel workbook of the list's companies. It needs at least one category, else `file_requires_category` (nothing charged).
+
+### Changed
+
+- (internal) in-app assistant routing for attached files and for company searches enriched into Excel or a list. No change to MCP tool names.
+
 ## 1.12.2 - 2026-12-26
 
 ### Changed
