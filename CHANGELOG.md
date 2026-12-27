@@ -2,6 +2,19 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.14.0 - 2026-12-27
+
+### Added
+
+- `start_task_run` takes `format: "csv"` for a file of leads: `lead_enrichment` with `output: "file"` (from a leads list or a file) and `people_enrichment` writing a file. The lead CSV holds the columns of the Excel export's Leads sheet, in the same order, in one UTF-8 file. Excel (`xlsx`) stays the default; leaving `format` out and sending `xlsx` confirm the same quote, and the quote names the file ("a CSV file" or "an Excel file").
+
+### Changed
+
+- A CSV asked for a `company_enrichment` file, or for a `lead_enrichment` file with company categories, is refused with `format_not_supported` and nothing is charged: those files are Excel workbooks with a sheet per category.
+- A `company_enrichment` quote over a company search opens with the matches and how many the task takes ("543 matches; the task enriches the first 5."). Paging keys in `search` (`size`, `start`, `page`, `pageSize`, `offset`) are ignored instead of refused; `limit` caps the task.
+- `get_task_run` and `list_task_runs` answer more accurate credits and row counts for email and phone tasks.
+- (internal) in-app assistant: questions in bold, file formats as asked, no "couldn't read the file" opener.
+
 ## 1.13.1 - 2026-12-26
 
 ### Changed
