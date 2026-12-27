@@ -2,6 +2,16 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.16.0 - 2026-12-27
+
+### Changed
+
+- `enrich_company` maps users' plain words to its 13 categories, so a client never needs the category names: company data, company details → firmographics; employee growth, headcount growth → headcount; revenue, annual revenue → financials; investors, funding rounds → funding; job openings, open roles → hiring; similar companies, alternatives → competitors; technologies, tech stack → technographics; website traffic, site visits → traffic; growth signals, hiring signals → signals; companies they bought → acquisitions; social media, followers → social; company email, company phone number → contacts; latest news, press → news. "Find Stripe's detailed company data, growth signals and the technologies it uses" is one call with firmographics, signals and technographics. A vague "everything about X" is all 13, quoted by name, or a question.
+- `enrich_companies` and `start_task_run` (`categories`, `company.categories`) map words the same way. `start_task_run` `paths` maps "email, work email" to `find_email`, "verify, validate" to `verify_email`, "phone, mobile" to `lookup_phone`, and "contact details" to `find_email` plus `lookup_phone`.
+- `get_company` says it answers asks with no request for detail ("who is Stripe"). Detailed data asked in plain words is `enrich_company`, by name or domain.
+- No change to MCP tool names, inputs, outputs or costs.
+- (internal) in-app assistant: understands plain wording for every category and contact path, names the categories in its quotes, and keeps the free snapshot for "tell me about" asks.
+
 ## 1.15.1 - 2026-12-27
 
 ### Changed
