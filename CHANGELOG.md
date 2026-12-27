@@ -2,6 +2,17 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.15.0 - 2026-12-27
+
+### Added
+
+- `get_company` returns `linkedin_employees_count` and `linkedin_employees_range`: the members who list the company on LinkedIn, and their range. They show for the companies inside the account's daily company limit (500 a day on the free plan, 5,000 on paid plans, one budget shared with the company snapshot API); past it the two fields are left out, never an error. Companies with Firmographics or Headcount bought are always shown.
+
+### Changed
+
+- `get_list_leads` and `get_list_companies` carry the LinkedIn employee count and range within the same daily limit, and `get_list_leads` reads each lead's company from the same company data as the app's lists.
+- Task files (`download_task_run`) of tasks started from the MCP fill the LinkedIn employee count and range columns within the same daily limit. When the limit left some blank, `get_task_run` says so (`report.notes`).
+
 ## 1.14.0 - 2026-12-27
 
 ### Added
