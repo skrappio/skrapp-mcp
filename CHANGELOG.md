@@ -2,6 +2,14 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.15.1 - 2026-12-27
+
+### Changed
+
+- A `start_task_run` quote below the list price says why in its cost line: "up to 0 credits (list price 50, less what costs nothing: signals already owned for 10 companies), …". Company categories the account already owns, and companies without data, cost nothing; at the list price the cost line is unchanged.
+- The `enrich_company` step of a `start_task_run` quote carries `checked` (the companies checked against what the account owns) and `categories`: per category, its list price and how many checked companies are already owned, have no data, or are charged. The step's note names them ("signals already owned for 10 (free)").
+- (internal) in-app assistant: a request to find companies and enrich them into a list or a file runs the company search first; it relays a quote's credits as they are and says why a quote is free or lower.
+
 ## 1.15.0 - 2026-12-27
 
 ### Added
