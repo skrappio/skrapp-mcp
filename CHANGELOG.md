@@ -2,6 +2,18 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.16.2 - 2026-12-28
+
+### Changed
+
+- Internal: the daily search count sorts nested filters (`exclude`, `companyHeadCount`) the same way for every caller, so the same `search_leads` filters on the same UTC day count as one search wherever they run; in-app assistant replies no longer open with a narration of the request. No change to MCP tool names, inputs or outputs.
+
+## 1.16.1 - 2026-12-27
+
+### Changed
+
+- Internal: dependency update. No change to MCP tool names, inputs or outputs.
+
 ## 1.16.0 - 2026-12-27
 
 ### Changed
