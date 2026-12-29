@@ -2,6 +2,15 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.17.0 - 2026-12-29
+
+### Changed
+
+- BREAKING: `search_leads` runs on the People Search API (REST equivalent `POST /api/v3/people/search`, <https://skrapp.io/api#people-search>) and takes its filter names. Renamed filters: `companyFoundedYear` → `companyYear` (plus `companyYearMin` and `companyYearMax`); `companyLocations` → `geoCountries` (country names); `companyCities` → `geoCities`; `fundingYear`, `fundingMin` and `fundingMax` → `fundingStage`, `totalRaisedMin` and `totalRaisedMax`; `leadExcludeTitles`, `leadExcludeLocations`, `previousCompanyExcludeIds`, `previousCompanyExcludeNames`, `companyExcludeIds`, `companyExcludeIndustries`, `companyExcludeTypes`, `companyExcludeSpecialities`, `companyExcludeLocations` and `companyExcludeCities` → one `exclude` object with the same filter names as the search (e.g. `{"leadTitles": ["Intern"]}`). `companyNames` and `companyExcludeNames` stay. An unknown filter is refused.
+- `search_leads` takes the API's other filters (seniorities, functions, buying roles, tenure, countries, states, cities, time zones, LinkedIn URLs, has email, has phone, company size, revenue, funding, job postings and more), `size` (rows per page) and `start`. Results carry display names, masked contact previews (`******@acme.com`, `+33 ********`) that only say an email or phone is on record (every tool refuses them as contacts; `find_email`, `lookup_phone` or `start_task_run` `lead_search_enrichment` get the values), `filterMatches` and `appliedFilters`. Still free (no credits); every page is one request: free plans 20 a minute, 40 a day, pages of at most 25, the first 100 rows; paid plans 120 a minute, 3,000 a day, pages of at most 150, the first 2,000 rows. A search may have no filter at all, on `search_leads` and `search_companies`.
+- BREAKING: `start_task_run` lead kinds. New `lead_search_enrichment`: `search` (the `appliedFilters` of a `search_leads` result) and a `limit` (100 people on the free plan, 100,000 on paid plans) find emails, phones and the seven lead company categories into a leads list or a file; its quote opens with the matches and the people the task takes. `lead_list_enrichment` enriches a leads list in place (formerly `lead_enrichment` with a list input, still accepted as a deprecated alias). `lead_enrichment` now means a file of leads.
+- BREAKING: `add_leads_to_list` saves specific leads only. Its `searchFilters` and `size` mode (save the leads of a whole search) is retired and refused: use `start_task_run` `lead_search_enrichment` with a list output.
+
 ## 1.16.2 - 2026-12-28
 
 ### Changed
