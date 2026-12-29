@@ -2,6 +2,12 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.17.2 - 2026-12-29
+
+### Changed
+
+- Internal: `search_leads` and `search_companies` read the API's new answer to a search that does not finish in time (a 503 with `reason: SEARCH_TIMEOUT`, formerly a 504) the same way: one retry, then a refusal that says to narrow the filters. No change to MCP tool names, inputs or outputs.
+
 ## 1.17.1 - 2026-12-29
 
 ### Changed
