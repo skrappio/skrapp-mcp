@@ -2,6 +2,13 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.17.1 - 2026-12-29
+
+### Changed
+
+- `start_task_run` quotes for `lead_list_enrichment` (and its deprecated `lead_enrichment` list alias) and for `lead_enrichment` (a file of leads) are at list price: every lead in scope counts for each contact path (`toFind`, `toVerify` and `toLookUp` equal the rows; their skip counts are 0) and every company for each category (`new` and `toEnrich` equal the companies; `recorded` and `owned` are 0), so `maxCredits` is rows × each path's price plus companies × each category's price. The quote text names what the task skips for free (leads that already have an email, verified or looked up within 30 days, or not searchable; categories recorded within 30 days or already owned) instead of counting it; the task still skips them, and its report shows the actual charge. `lead_search_enrichment` quotes are unchanged. No change to MCP tool names or inputs.
+- Internal: in-app assistant replies no longer show the note the model writes before a tool call.
+
 ## 1.17.0 - 2026-12-29
 
 ### Changed
