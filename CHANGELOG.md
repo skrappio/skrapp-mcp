@@ -2,6 +2,12 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.17.4 - 2026-12-30
+
+### Changed
+
+- Internal: the in-app assistant uses the `search_leads` funding filters added in 1.17.3, reads "with funding momentum" or a funding date as a search filter instead of an ask for company funding data, and knows today's date when it works out relative dates. No change to MCP tool names, inputs or outputs.
+
 ## 1.17.3 - 2026-12-30
 
 ### Added
