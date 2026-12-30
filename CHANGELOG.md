@@ -2,6 +2,12 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.17.3 - 2026-12-30
+
+### Added
+
+- `search_leads` takes five filters on the funding of the matched position's company: `fundingMomentum` (`accelerating`, `decelerating`, `stable`; any listed value matches), `fundingLastEventDateFrom` and `fundingLastEventDateTo` (the date of the company's newest funding event, `YYYY-MM-DD`), `fundingEventsMin` and `fundingEventsMax` (its number of funding events). A funding event is any recorded funding announcement, not only a round. All five also go under `exclude` and are Premium: a paid plan, or a free plan during its 14-day trial. Results have no new fields. No other tool changes.
+
 ## 1.17.2 - 2026-12-29
 
 ### Changed
