@@ -2,6 +2,13 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.17.5 - 2026-12-31
+
+### Changed
+
+- `create_list` and `add_leads_to_list` save a lead without an email as given, free and with no confirmation, when the account already paid for the person's phone or for any category of their company. Pass the id from the result that was paid for: `personId` (`id` on `lookup_phone` and `search_leads`) or `companyInternalId` (`id` on `enrich_company`, `company_id` on `lookup_phone`, `position.company.internal_id` on `search_leads`). Both fields are optional. The server checks the purchase itself; any other lead without an email still gets the quoted email lookup, up to 1 credit. Leads with an email are saved free, as before.
+- A lead saved this way that is already in the list keeps its row and gains the phones. One that shares its name with a different person in the list who has no email is not saved, and the result names it.
+
 ## 1.17.4 - 2026-12-30
 
 ### Changed
