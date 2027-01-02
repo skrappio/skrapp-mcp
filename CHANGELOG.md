@@ -2,6 +2,12 @@
 
 All notable changes to the hosted Skrapp MCP server are recorded here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.17.7 - 2027-01-02
+
+### Changed
+
+- `search_leads` and `search_companies` return 25 results per page when `size` is omitted, formerly 20. The largest page is unchanged: 25 on free plans for both; on paid plans, 150 people or 100 companies. No change to MCP tool names, inputs or outputs.
+
 ## 1.17.6 - 2027-01-02
 
 ### Changed
